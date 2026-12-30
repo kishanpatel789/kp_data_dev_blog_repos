@@ -100,10 +100,14 @@ select id, name, wand, courses from students;
 
 
 
+
+
 -- expand course
 select s.id, s.name, c.value::string as course
 from students as s,
 lateral flatten(s.courses) as c;
+
+
 
 
 
@@ -143,6 +147,8 @@ from table(
 );
 
 
+
+
 # %%
 -- lateral only
 
@@ -153,6 +159,7 @@ select * from houses;
 select s.id, s.name, h2.*
 from students as s,
 lateral(select * from houses h where h.id = s.house_id) as h2;
+
 
 
 
@@ -179,10 +186,23 @@ lateral flatten(s.courses) as c;
 
 
 
+
+
 # %%
 -- advanced: lateral chains
 
 select * from students_nested;
+
+select 
+  s.id, 
+  s.name, 
+  f.value:name::string as course, 
+  f2.value::string as assignment
+from students_nested s,
+lateral flatten(s.courses) f,
+lateral flatten(f.value:assignments) f2
+;
+
 
 
 

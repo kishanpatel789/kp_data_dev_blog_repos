@@ -5,8 +5,6 @@
 
 
 
-
-
                             select * from 
                             some_table t,
                             lateral flatten(t.some_array);
